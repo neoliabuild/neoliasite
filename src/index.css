@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg: #E3E1DC;
+  --c-dark: #121212;
+  --c-accent: #374336;
+  --font-display: 'Syncopate', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-dark);
+  font-family: var(--font-body);
+  margin: 0;
+  overflow-x: hidden;
+  cursor: auto;
+}
+
+/* Content hidden until preloader finishes */
+.app-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.loaded .app-content {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.4s ease-out;
+}
